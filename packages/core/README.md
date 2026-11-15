@@ -68,7 +68,9 @@ const { tags } = gml.toData();
 Collection getters (`getTags()`, `getStrokes()`, `getPoints()`, …) always return an array.
 
 Parsing is lenient by default: an invalid element (say, a point without a `<y>`) is skipped by the getters, kept verbatim in the output, and reported in `gml.warnings` as a `GMLParseError` whose `path` points at it. Pass `{ strict: true }` to throw on the first invalid element instead. Input that isn't well-formed XML with a `<gml>` root always throws, and so does a
-document with a DOCTYPE (GML doesn't use DTDs).
+document with a DOCTYPE (GML doesn't use DTDs). For malformed XML, the error's `line` and
+`column` give the position of the problem when the parser reports one, e.g.
+`Invalid XML: Start tag expected, '<' not found (line 1, column 1)`.
 
 ```javascript
 const gml = new GML(str);

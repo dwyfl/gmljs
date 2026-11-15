@@ -69,6 +69,22 @@ describe("parseXml()", () => {
     expect(() => parseXml("<root x=1/>")).toThrow(/^Invalid XML: attribute "1" missed quot/);
   });
 
+  it("reports the line and column of the problem", () => {
+    const error = catchError(() => parseXml("<root>\n  <child>\n</root>"));
+    expect(error.reason).toBe('Invalid XML: Opening and ending tag mismatch: "child" != "root"');
+    expect([error.line, error.column]).toStrictEqual([2, 10]);
+    expect(error.message).toBe(`${error.reason} (line 2, column 10)`);
+  });
+
+  it.each(["", "  \n", '\uFEFF<?xml version="1.0"?>\n<!-- c -->\n'])(
+    "reports %j as an empty document",
+    (xml) => {
+      const error = catchError(() => parseXml(xml));
+      expect(error.message).toBe("Invalid XML: the document is empty");
+      expect(error.line).toBeUndefined();
+    },
+  );
+
   it("does not log parser errors to the console", () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -92,3 +108,13 @@ describe("escapeXml*()", () => {
     expect(escapeXmlAttribute(`a & <b> "c"`)).toBe(`a &amp; &lt;b&gt; &quot;c&quot;`);
   });
 });
+
+const catchError = (fn: () => unknown): GMLParseError => {
+  try {
+    fn();
+  } catch (error) {
+    expect(error).toBeInstanceOf(GMLParseError);
+    return error as GMLParseError;
+  }
+  throw new Error("Expected an error");
+};

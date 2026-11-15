@@ -41,16 +41,16 @@ export const serializeXml = (node: XmlNode): string => serializeXmlNode(node);
 const PROLOG = /^\uFEFF?(?:\s+|<\?[\s\S]*?\?>|<!--[\s\S]*?-->)*/;
 
 export const parseXml = (str: string): XmlDocument => {
+  const prolog = PROLOG.exec(str)?.[0] ?? "";
+  // Each parser words this differently (or complains about a missing "<"), so say it plainly.
+  if (prolog.length === str.length) {
+    throw new GMLParseError("Invalid XML: the document is empty");
+  }
   // GML never needs a DTD. Reject it up front, so entity declarations can't expand and both
   // XML backends treat the same document the same way (browsers would otherwise accept it).
-  const prolog = PROLOG.exec(str)?.[0] ?? "";
   if (str.startsWith("<!DOCTYPE", prolog.length)) {
     throw new GMLParseError("Invalid XML: DOCTYPE declarations are not supported");
   }
-  try {
-    return parseXmlDocument(str);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    throw new GMLParseError(`Invalid XML: ${message}`, { cause: error });
-  }
+  // Throws a GMLParseError with the parser's description and, if known, the position.
+  return parseXmlDocument(str);
 };
