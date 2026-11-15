@@ -36,6 +36,12 @@ If either fails to install on your platform, open an issue.
 
 ## Pull requests
 
+- Work on a branch named `<type>/<short-description>`, e.g. `feat/new-feature`, `fix/tricky-bug`.
+- Write commit messages as `<type>(<package>): <lowercase summary>`, e.g.
+  `fix(core): trim asset data sent to front end`. Leave out `(<package>)` for changes outside
+  the packages.
+- Types for both: `feat`, `fix`, `refactor`, `chore`, `docs`, `test`, `ci`.
+- Bring a branch up to date by rebasing onto `origin/main`, not by merging it in.
 - Add or update tests for the behavior you change.
 - If the change affects a published package, run `vp run changeset` and describe it for
   the changelog. Pick `patch` for fixes, `minor` for new features, and `major` for breaking
@@ -44,7 +50,7 @@ If either fails to install on your platform, open an issue.
 
 ## Releasing
 
-Maintainers release with [Changesets](https://changesets.dev). The packages are in beta
+Maintainers release with [Changesets](https://changesets.dev), committing directly on `main`. The packages are in beta
 prerelease mode (`.changeset/pre.json`), so versions are `1.0.0-beta.N`, published under
 the `beta` dist-tag.
 

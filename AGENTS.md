@@ -25,3 +25,18 @@ release. Add a tool name to select part of the graph. For example, run
 - [ ] If setup, runtime, or package-manager behavior looks wrong, run `vp env doctor` and include its output when asking for help.
 
 <!--VITE PLUS END-->
+
+## Git
+
+- Follow the branch, commit message and changeset conventions in [CONTRIBUTING.md](CONTRIBUTING.md).
+- When starting a new task, create a feature branch for it. Releases are the exception: they are committed on `main` (see "Releasing" in CONTRIBUTING.md).
+
+## Changes
+
+- Keep changes focused on the task.
+- Preserve existing conventions.
+- Leave unrelated changes intact.
+
+## Comments
+
+Comments should cover only what the code cannot say (gotchas, external constraints, why), kept short.
